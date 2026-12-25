@@ -1357,15 +1357,27 @@ function mapView(){
  '<div class="maplayout"><div><div id="mapCanvas"></div><div class="mapkey"><span>● 観光地</span><span>● グルメ</span><span>● 訪問予定</span></div><p class="fine" id="mapNote">黄色の件数を押すと拡大します。ピンは位置の目安です。'+(setOnly==='旅程'||hot.startsWith('コース')?'点線は訪問順です。':'')+'詳しい道順は各記事のGoogle マップへ。</p></div><div class="mapList">'+
  (pinList.length?pinList.map((p,i)=>'<div class="mapRow"><button data-do="focus" data-id="'+p.id+'"><strong>'+(i+1)+'</strong><span><b>'+p.n+'</b><small>'+p.area+' ・ '+p.cat+'</small></span></button>'+A('detail','詳細','text',p.id)+'</div>').join(''):ribbon('対象がありません。表示範囲を変更してください。'))+'</div></div>'
 }
+// Leaflet 1.9.4 の remove() はズーム完了タイマーとピンチ中の document 監視を残す。
+// 破棄する地図だけを対象に、次のフレームや指を離す操作を待たずに解除する。
+function cancelMapZoom({target:m}){
+ m._animatingZoom=false;
+ const pinch=m.touchZoom;
+ if(!pinch?._onTouchMove||!pinch._onTouchEnd)return;
+ L.Util.cancelAnimFrame(pinch._animRequest);
+ L.DomEvent.off(document,'touchmove',pinch._onTouchMove,pinch);
+ L.DomEvent.off(document,'touchend touchcancel',pinch._onTouchEnd,pinch)
+}
 function initMap(){
  if(!window.L){$('mapCanvas').textContent='地図を読み込めません。リストの詳細からGoogle マップを開けます。';return}
- let el=$('mapCanvas'),m=mapRef=L.map(el,{scrollWheelZoom:false,maxZoom:19,minZoom:9,attributionControl:false}).setView([35.089,138.859],13);
+ const m=mapRef=L.map($('mapCanvas'),{scrollWheelZoom:false,maxZoom:19,minZoom:9,attributionControl:false});
+ m.once('unload',cancelMapZoom);
+ const coords=pinList.map(pos);
+ if(coords.length)m.fitBounds(coords,{padding:[35,35],maxZoom:17});
+ else m.setView([35.089,138.859],13);
  spotMarkers={};geoMarker=null;
  L.control.attribution({prefix:false}).addAttribution('<a target="_blank" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>').addTo(m);
  let tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}),hits=0;
- tiles.on('tileload',()=>hits++);tiles.on('tileerror',()=>{if(!hits&&$('mapNote'))$('mapNote').textContent='地図背景を取得できません。通信を確認するか一覧の詳細からGoogle マップへ。ピンは概略位置です。'});tiles.addTo(m);
- let coords=pinList.map(pos);
- if(coords.length)m.fitBounds(coords,{padding:[35,35],maxZoom:17});
+ tiles.on('tileload',()=>hits++);tiles.on('tileerror',()=>{if(!hits&&mapRef===m)$('mapNote').textContent='地図背景を取得できません。通信を確認するか一覧の詳細からGoogle マップへ。ピンは概略位置です。'});tiles.addTo(m);
  if((setOnly==='旅程'||mapSubset&&hot.startsWith('コース'))&&coords.length>1)L.polyline(coords,{dashArray:'6,7',weight:3,color:'#133c74',opacity:.8,interactive:false}).addTo(m);
  pinList.forEach((p,i)=>{
  let mark=L.marker(pos(p),{title:p.n,icon:L.divIcon({className:'marker',iconSize:[32,34],iconAnchor:[16,29],html:'<b class="'+(idsOf(plan).includes(p.id)?'visit':p.sight?'see':'eat')+'">'+(i+1)+'</b>'})}).addTo(m);
@@ -1409,7 +1421,7 @@ function locate(){
  let m=mapRef;toast('現在地を確認中です');
  navigator.geolocation.getCurrentPosition(p=>{
  if(m!==mapRef)return;let ll=[p.coords.latitude,p.coords.longitude];if(geoMarker)geoMarker.remove();geoMarker=L.circleMarker(ll,{color:'#fff',weight:4,fillColor:'#0056ef',fillOpacity:1,radius:10}).addTo(m).bindPopup('現在地');m.setView(ll,16);geoMarker.openPopup()
- },()=>toast('位置情報を取得できません。ブラウザの許可を確認してください。'),{timeout:10000})
+ },()=>{if(m===mapRef)toast('位置情報を取得できません。ブラウザの許可を確認してください。')},{timeout:10000})
 }
 
 
