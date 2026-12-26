@@ -697,7 +697,13 @@ main{padding:24px 0 52px;min-height:75vh}
 .tile{display:flex;flex-direction:column;overflow:hidden}.tile .heart{position:absolute;right:10px;top:10px;z-index:1}.heart{background:white;color:var(--ink);border:1px solid #0001;box-shadow:0 2px 6px #15333e18}.saved{color:var(--red)}.saved .ico{fill:currentColor}.picbutton,.articleLink,.featurepic{display:block;text-align:left;width:100%;position:relative}.cat{left:0;top:14px;transform:none;box-shadow:none;border-radius:0 5px 5px 0}.tag,.featurepic small{position:absolute;right:6px;bottom:6px;color:#fff;background:#04233cba;border-radius:3px;font-size:10px;line-height:1.6;padding:1px 6px;font-weight:500}.tilebody{display:flex;flex-direction:column;flex:1;padding:15px}.loc{font-size:13px;font-weight:800;color:var(--teal);margin-bottom:5px;gap:4px}.tilebody h3{font-size:18px}.tilebody p{font-weight:500;font-size:14px;line-height:1.62;margin:6px 0 13px}.bottom{margin-top:auto;justify-content:space-between;border-top:1px dashed var(--line);padding-top:7px}.course .count{margin:0 0 16px}.course .buttons{margin-top:auto}.course h3{font-size:20px}
 .search{background:white;border:1px solid #b7cbcf;border-radius:13px;display:flex;gap:10px;padding:10px 15px;align-items:center;max-width:620px;margin:15px 0 8px}.search input{background:none;flex:1;border:0;min-width:0;outline:none}.search:focus-within{border-color:var(--teal)}.sake{border-radius:14px;display:flex;align-items:center;gap:20px;background:#5d254d;overflow:hidden;color:white;font-size:18px;letter-spacing:.07em;text-align:left;padding-right:14px}.sake .pic{width:118px;flex:none}.sake:after{content:"›";font-size:28px}.strip+.grid{margin-top:18px}.box{padding:22px;margin:14px 0}.box>small{font-weight:bold;color:var(--teal)}.box>h3{margin:5px 0 11px}.box p{font-size:15px}.box .fine{font-size:13px}
 
-body:has(dialog[open]){overflow:hidden}dialog{padding:0;width:min(600px,96%);max-width:none;max-height:90vh;max-height:90dvh;color:var(--ink);background:var(--paper);border:none;border-radius:22px;box-shadow:0 18px 80px #09223951;overscroll-behavior:contain}dialog::backdrop{background:#061d37a6;backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}dialog{padding:0;width:min(600px,96%);max-width:none;max-height:90vh;max-height:90dvh;color:var(--ink);background:var(--paper);border:none;border-radius:22px;box-shadow:0 18px 80px #09223951;overscroll-behavior:contain}#sheet{scroll-padding-block:76px}
+#sheetNav:not(:empty){display:flex;position:sticky;bottom:0;z-index:2;gap:10px;padding:10px clamp(13px,4vw,22px) max(10px,env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+#sheetNav button{min-height:44px;font-size:15px}
+#sheetNav .primary,#sheetNav :only-child.action{flex:1}
+#sheetNav .primary .ico{transform:rotate(90deg)}
+#sheetNav .action{min-width:32%}
+dialog::backdrop{background:#061d37a6;backdrop-filter:blur(4px)}
 .dialoghead,.apply{background:var(--paper);position:sticky;z-index:2;justify-content:space-between}.dialoghead{top:0;border-bottom:1px solid var(--line);padding:13px 21px}.dialoghead h2{font-size:22px}#x{font:400 27px/1 Arial;background:#eaeff0}#inside{padding:20px 22px}#inside>p:first-child{margin-top:0}.featurepic,.zoom,.line .pic{border-radius:12px;overflow:hidden}.featurepic small{font-size:12px;max-width:95%}#inside h3{font-size:23px}#inside .eyebrow{margin-top:20px}.editor,.brew{background:#fff0ce;padding:15px 17px;border-radius:12px;font-size:15px}.editor strong{color:#ad361d;font-size:17px}.editor ul{margin:5px 0 10px;padding-left:21px;font-weight:bold}.brew{background:#f4edf2;margin:10px 0}.brew small,.line b,.line small,.choose small,.choose b,.mapRow small{display:block}.brew b{font-size:18px;color:#75255b}.brew p{margin:5px 0}.line{width:100%;text-align:left;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px;font-weight:400;gap:12px}.line b{font-size:16px}.line .pic{width:23%;flex:none}.apply{bottom:0;padding:12px 0 3px;margin:18px 0 0;border-top:1px solid var(--line);box-shadow:0 9px 0 var(--paper)}.apply .primary{font-size:16px;flex:1}.before{margin:0 0 10px}.mini{border-radius:10px;background:white;padding:8px 13px;border:1px solid var(--line)}.mini>div{display:flex;align-items:baseline;gap:12px;padding:5px 0;font-size:15px}.mini>div+div{border-top:1px solid #e3efed}time{font:800 17px/1.5 Arial;color:var(--blue);font-variant-numeric:tabular-nums}.options{display:grid;gap:10px}.options button{justify-content:flex-start;text-align:left;border-radius:11px;padding:10px 15px;gap:10px}textarea,select,#prompt{font-size:16px;border-radius:12px;padding:11px;border:1px solid #bdd1d5;background:white}textarea{width:100%;resize:vertical}
 #toast{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,8px);opacity:0;border-radius:15px;box-shadow:0 7px 35px #03254520;font-size:14px;padding:10px 19px;background:#103651;color:white;pointer-events:none;transition:opacity .15s,transform .2s;z-index:2000;max-width:94%;width:max-content}#toast.show{opacity:1;transform:translate(-50%,0)}
 .toolbar,.planTop,.choice,.live,.mapRow{justify-content:space-between}.live{font-size:13px;max-width:1160px;margin:12px auto 0;padding:11px 17px;background:#fcefc9;border-radius:12px}.live>b{font:800 17px Arial;color:#952617}.live>div{display:flex;flex-wrap:wrap;gap:8px}.live button{text-align:left}.live .action{flex:none}
@@ -744,7 +750,11 @@ footer{background:#edf6f4;color:var(--ink);border-top:1px solid var(--line);padd
 <footer><div class="wrap"><b>沼津のしおり　<span>2026 冬の特別号</span></b>
 <div><button data-do="nav" data-id="home">表紙</button><button data-do="nav" data-id="help">荷物・交通</button><button data-do="credits">出典・写真について</button></div>
 <small>2026年12月24日〜25日 調査　｜　営業時間や運行状況は当日ご確認ください。料理・店舗などのイメージ画像を含みます。</small></div></footer>
-<dialog id="sheet" aria-labelledby="st"><div class="dialoghead"><h2 id="st"></h2><button id="x" data-do="close" aria-label="閉じる">×</button></div><div id="inside"></div></dialog>
+<dialog id="sheet" aria-labelledby="st">
+<div class="dialoghead"><h2 id="st"></h2><button id="x" data-do="close" aria-label="閉じる">×</button></div>
+<div id="inside"></div>
+<div id="sheetNav"></div>
+</dialog>
 <div id="toast" role="status"></div>
 <!--
 BSD 2-Clause License
@@ -1075,9 +1085,36 @@ function hash(v=view,id='',d=day,s=plan){
 }
 function save(){try{history.replaceState(null,'',hash())}catch{}}
 let timer;function toast(msg){let el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>el.classList.remove('show'),2700)}
-const modal=$('sheet');
-function show(t,h){$('st').textContent=t;$('inside').innerHTML=h;if(!modal.open)modal.showModal();modal.scrollTop=0;$('x').focus({preventScroll:true})}
-function close(){if(modal.open)modal.close();save()}
+const modal=$('sheet'),articleTrail=[];
+let article=null;
+function restorePosition({top,button}){
+ modal.scrollTop=top;
+ const target=$('inside').querySelectorAll('button')[button];
+ (target||$('x')).focus({preventScroll:true})
+}
+function show(t,h,next=null){
+ if(!modal.open){articleTrail.length=0;article=null}
+ const position={top:modal.scrollTop,button:[...$('inside').querySelectorAll('button')].indexOf(document.activeElement)};
+ // お気に入り・行きたいの更新では、同じ記事を履歴に積まない。
+ const refresh=article&&article.type===next?.type&&article.id===next.id;
+ if(article&&!refresh)articleTrail.push({...article,...position});
+ article=next;
+ $('st').textContent=t;$('inside').innerHTML=h;
+ const parent=articleTrail.at(-1);
+ const back=parent?B('back',parent.type==='issue'?'特集に戻る':article?'前の記事に戻る':'記事に戻る','','next'):'';
+ $('sheetNav').innerHTML=(article||parent)&&!$('inside').querySelector('.apply')?back+C('close','閉じる'):'';
+ if(!modal.open)modal.showModal();
+ restorePosition(refresh?position:{top:0,button:-1})
+}
+function backSheet(){
+ const parent=articleTrail.pop();
+ if(!parent)return close();
+ article=null;
+ if(parent.type==='issue')issue(parent.id);else detail(parent.id);
+ restorePosition(parent)
+}
+function close(){article=null;articleTrail.length=0;if(modal.open)modal.close();save()}
+modal.oncancel=e=>{e.preventDefault();backSheet()};
 modal.onclick=e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}};
 function go(v,reset=true){close();if(reset){newOnly=false;filter=region=term=focusMap='';setOnly='すべて';showDay='両日'}view=v;render();save();scrollTo(0,0)}
 function commit(s,where=27){
@@ -1119,7 +1156,7 @@ const brews=[
  ['69 IPA','沼津・リパブリュー','グレープフルーツを思わせる香りと、キレのある苦み。ラムチョップや揚げたての魚に。','https://www.repubrew.com/beerarchives/69-ipa.html'],
  ['沼津ラガー','ベアードビール','麦芽のコクにすっきりした後味。駅から川の方へ歩き、ビールステーション沼津で本日の樽を聞こう。','https://bairdbeer.com/ja/products/numazu-lager-byob']
 ];
-function issue(k){const a=features[k];show(a[2],'<div class="featurepic">'+pic(a[0])+'<small>'+imageNote(a[0])+'</small></div><p>'+a[3]+'</p>'+(k===2?'<h3>今夜の飲み比べ手帖</h3><p>料理との組み合わせは編集部のおすすめ。入荷と銘柄は日替わりです。地酒はゆうがで今日の飲み比べを確認しましょう。</p>'+brews.map(b=>'<section class="brew"><b>'+b[0]+'</b><small>'+b[1]+'</small><p>'+b[2]+'</p>'+link(b[3],'銘柄の情報','link','text')+'</section>').join('')+link('https://r.gnavi.co.jp/k6xywceh0000/menu3/','ゆうがの飲み物を見る'):'')+h2('SPOTS','立ち寄り先')+a[4].split(' ').filter(known).map(id=>lineItem(id)).join('')+groupBtns(B('featuremap','この特集を地図で見る',k,'map')))}
+function issue(k){const a=features[k];show(a[2],'<div class="featurepic">'+pic(a[0])+'<small>'+imageNote(a[0])+'</small></div><p>'+a[3]+'</p>'+(k===2?'<h3>今夜の飲み比べ手帖</h3><p>料理との組み合わせは編集部のおすすめ。入荷と銘柄は日替わりです。地酒はゆうがで今日の飲み比べを確認しましょう。</p>'+brews.map(b=>'<section class="brew"><b>'+b[0]+'</b><small>'+b[1]+'</small><p>'+b[2]+'</p>'+link(b[3],'銘柄の情報','link','text')+'</section>').join('')+link('https://r.gnavi.co.jp/k6xywceh0000/menu3/','ゆうがの飲み物を見る'):'')+h2('SPOTS','立ち寄り先')+a[4].split(' ').filter(known).map(id=>lineItem(id)).join('')+groupBtns(B('featuremap','この特集を地図で見る',k,'map')),{type:'issue',id:k})}
 function lineItem(id){let p=P[id];return '<button class="line" data-do="detail" data-id="'+id+'">'+pic(imgKey(id))+'<span><small>'+p.area+' ・ '+p.cat+'</small><b>'+p.n+'</b>'+esc(p.menu[0])+'</span></button>'}
 function home(){return '<section class="hero im-cover"><div><span class="badge">2026 冬の特別号</span><h1>沼津<span>の</span>しおり</h1><div class="dates">12<span>/</span>27 <small>日</small> <i></i> 28 <small>月</small></div></div><button data-do="issue" data-id="0" class="sticker">'+pic('g0')+'<span>港のごちそう！</span></button></section>'+
  '<div class="quick"><button data-do="nav" data-id="plan">'+ic('plan',30)+'<div><small>MY TRIP　｜　12.27 – 28</small><strong>旅のしおりを開く</strong></div></button><button data-do="nav" data-id="ai">'+ic('ai',31)+'<div><small>行きたい場所を選んで</small><strong>AIでプランを作る</strong></div></button></div>'+
@@ -1166,7 +1203,7 @@ function detail(id){
  let extra=[...(moreLinks[id]||[])];for(let u of (p.sources||[]))if(typeof u==='string'&&u.startsWith('https://')&&u.length<120&&u!==p.url&&!extra.some(q=>q[1]===u)&&extra.length<3)extra.push([u.includes('tabelog')?'店舗地図・食べログ':'参考情報 '+(extra.length+1),u]);
  show(p.n,'<button data-do="zoom" data-id="'+id+'" class="featurepic">'+pic(key)+'<small>'+(/^[ghjk]\d$/.test(key)?'イメージ画像・実際の店舗や商品とは異なります':key==='fish'?'沼津港深海水族館の標本':'沼津の風景・展示イメージ')+'</small></button><div class="buttons">'+heart(id)+A('select',selected[id]?'行きたいに登録済み':'行きたい','action',id,selected[id]?'check':'plus')+C('send','共有',id,'share')+'</div><b class="eyebrow">'+p.area+'　／　'+p.cat+'　約'+p.min+'分</b><h3>'+p.catch+'</h3><p>'+p.body+'</p><div class="editor"><strong>'+(p.sight?'見逃せないポイント':'これを注文！')+'</strong><ul>'+p.menu.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul>'+p.pair+'</div><h4>営業・アクセス</h4><p>'+p.hours+'<br>沼津市'+esc(p.a)+'</p>'+groupBtns(mapBtn(id,'Google マップ')+C('mapspot','誌面の地図',id,'map')+(p.tel?call(p.tel):'')+link(p.url,'施設・店舗情報')+extra.map(x=>link(x[1],x[0])).join(''))+
  groupBtns(idsOf(plan).includes(id)?B('find','しおりで見る',id,'plan'):B('add','旅程に追加・入れ替え',id,'plus'))+
- '<h4>この近くに寄り道</h4>'+all.filter(v=>v.id!==id&&p.sight!==v.sight).sort((a,b)=>distance(a,p)-distance(b,p)).slice(0,3).map(z=>lineItem(z.id)).join(''))
+ '<h4>この近くに寄り道</h4>'+all.filter(v=>v.id!==id&&p.sight!==v.sight).sort((a,b)=>distance(a,p)-distance(b,p)).slice(0,3).map(z=>lineItem(z.id)).join(''),{type:'detail',id})
 }
 const editorTips=[["深海から一気に地上30mへ！ びゅうおでは、足元を船が通り抜ける瞬間を狙ってみて。","松の枝を額縁に、富士山をパチリ。ふたりで一枚ずつ撮って、カフェで表紙の一枚を選ぼう！","たこ棒は熱いうちに半分こ。最後に青い深海プリンを港にかざせば、海がもうひとつ！","水族館でいちばん気になった魚は？ コーヒーが来るまでに、お互いの推しを絵にしてみよう。"],["刺身は一切れ残しておいて！ 地酒を替えてもうひと口。どの組み合わせに一票入れる？","一杯目はホップが香るIPA。二軒目で手押しポンプのビールを見つけたら、泡の違いに注目！","地魚に静岡の地酒、ラムに沼津のビール。今夜は一皿ごとに、乾杯の理由ができちゃいます。","おでんのだしを味わったら、次は小さな醸造所へ。貝のお供には、小麦のビールを推します！","二軒とも同じビル！ 桜えびのかき揚げを分けたら、次はワインに合うひと皿を探しに行こう。"],["千本浜で波の音を聞いて、夕方は湯船でぷかぷか。締めは海いちで桜えびの食べ比べ！","川を渡ったあとは、きしめんが舟でやって来る番。どんぐりではカメラを構えて待っていて！","御用邸の窓は、庭を切り取る天然の額縁。座って眺めたときにいちばん好きな窓を探そう。","今日いちばん長い予定は「ひと休み」。帰りのアラームをかけたら、湯上がりの昼寝までどうぞ。","手土産は朝の駅ビルで決めちゃおう！帰りはビストロで、旅のベスト３を発表！"]];
 function editorComment(k,j){
@@ -1204,7 +1241,7 @@ function compare(s,title,info='',key=null,comment=''){
  proposal=s;
  const change=results(s).map((x,k)=>{if(key!==null&&key!==k)return '';return '<h4>'+SEG[k]+'</h4><div class="before">現在　'+plan.seq[k].map(short).join(' ・ ')+'</div>'+(x.ok?mini(s,k):ribbon(x.msg))}).join('');
  const both=s.seq[2].filter(id=>s.seq[0].includes(id)||s.seq[1].includes(id));
- show(title,comment+(both.length?ribbon('両日に入っている場所　'+names(both)+'。別の場所にするには採用後にしおりから入れ替えてください。'):'')+(info?'<p>'+esc(info)+'</p>':'')+change+'<p class="fine">'+alertText+'</p><div class="apply">'+(checked(s)?B('apply','このプランを採用',key===2?'28':'27','check'):B('nav','条件を調整する','ai','ai'))+C('close','戻る')+'</div>')
+ show(title,comment+(both.length?ribbon('両日に入っている場所　'+names(both)+'。別の場所にするには採用後にしおりから入れ替えてください。'):'')+(info?'<p>'+esc(info)+'</p>':'')+change+'<p class="fine">'+alertText+'</p><div class="apply">'+(checked(s)?B('apply','このプランを採用',key===2?'28':'27','check'):B('nav','条件を調整する','ai','ai'))+C('back','戻る')+'</div>')
 }
 function previewCourse(code){
  let [k,j]=code.split('-').map(Number),s=clone(plan);let m=fit(s,k,j);if(s.indoor&&idsOf(s).some(i=>outdoor(P[i]))){s.indoor=false;m+=' 屋外の立ち寄りを含むので屋内中心を解除します。'}
@@ -1456,11 +1493,12 @@ document.addEventListener('click',async e=>{
  switch(c){
  case 'nav':if(id==='map')return toMap();if(id==='ai')tabAI='choose';if(id==='courses')seg=0;return go(id);
  case 'close':return close();
+ case 'back':return backSheet();
  case 'credits':return credits();
  case 'issue':return issue(num);
  case 'featuremap':return toMap(features[num][4].split(' ').filter(known),features[num][2]);
  case 'detail':return detail(id);
- case 'zoom':return show(P[id].n,'<div class="zoom">'+pic(imgKey(id))+'</div><p>'+imageNote(imgKey(id))+'</p>'+C('detail','記事に戻る',id));
+ case 'zoom':return show(P[id].n,'<div class="zoom">'+pic(imgKey(id))+'</div><p>'+imageNote(imgKey(id))+'</p>');
  case 'select':return changeSelection(id);
  case 'fav':case 'favCourse':{
  let a=c==='fav'?fav:favCourses;if(a.has(id))a.delete(id);else a.add(id);
