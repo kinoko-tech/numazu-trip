@@ -699,10 +699,8 @@ main{padding:24px 0 52px;min-height:75vh}
 
 body:has(dialog[open]){overflow:hidden}dialog{padding:0;width:min(600px,96%);max-width:none;max-height:90vh;max-height:90dvh;color:var(--ink);background:var(--paper);border:none;border-radius:22px;box-shadow:0 18px 80px #09223951;overscroll-behavior:contain}#sheet{scroll-padding-block:76px}
 #sheetNav:not(:empty){display:flex;position:sticky;bottom:0;z-index:2;gap:10px;padding:10px clamp(13px,4vw,22px) max(10px,env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
-#sheetNav button{min-height:44px;font-size:15px}
-#sheetNav .primary,#sheetNav :only-child.action{flex:1}
-#sheetNav .primary .ico{transform:rotate(90deg)}
-#sheetNav .action{min-width:32%}
+#sheetNav button{min-height:44px;font-size:15px;width:100%}
+#sheetNav .ico{transform:rotate(90deg)}
 dialog::backdrop{background:#061d37a6;backdrop-filter:blur(4px)}
 .dialoghead,.apply{background:var(--paper);position:sticky;z-index:2;justify-content:space-between}.dialoghead{top:0;border-bottom:1px solid var(--line);padding:13px 21px}.dialoghead h2{font-size:22px}#x{font:400 27px/1 Arial;background:#eaeff0}#inside{padding:20px 22px}#inside>p:first-child{margin-top:0}.featurepic,.zoom,.line .pic{border-radius:12px;overflow:hidden}.featurepic small{font-size:12px;max-width:95%}#inside h3{font-size:23px}#inside .eyebrow{margin-top:20px}.editor,.brew{background:#fff0ce;padding:15px 17px;border-radius:12px;font-size:15px}.editor strong{color:#ad361d;font-size:17px}.editor ul{margin:5px 0 10px;padding-left:21px;font-weight:bold}.brew{background:#f4edf2;margin:10px 0}.brew small,.line b,.line small,.choose small,.choose b,.mapRow small{display:block}.brew b{font-size:18px;color:#75255b}.brew p{margin:5px 0}.line{width:100%;text-align:left;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px;font-weight:400;gap:12px}.line b{font-size:16px}.line .pic{width:23%;flex:none}.apply{bottom:0;padding:12px 0 3px;margin:18px 0 0;border-top:1px solid var(--line);box-shadow:0 9px 0 var(--paper)}.apply .primary{font-size:16px;flex:1}.before{margin:0 0 10px}.mini{border-radius:10px;background:white;padding:8px 13px;border:1px solid var(--line)}.mini>div{display:flex;align-items:baseline;gap:12px;padding:5px 0;font-size:15px}.mini>div+div{border-top:1px solid #e3efed}time{font:800 17px/1.5 Arial;color:var(--blue);font-variant-numeric:tabular-nums}.options{display:grid;gap:10px}.options button{justify-content:flex-start;text-align:left;border-radius:11px;padding:10px 15px;gap:10px}textarea,select,#prompt{font-size:16px;border-radius:12px;padding:11px;border:1px solid #bdd1d5;background:white}textarea{width:100%;resize:vertical}
 #toast{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,8px);opacity:0;border-radius:15px;box-shadow:0 7px 35px #03254520;font-size:14px;padding:10px 19px;background:#103651;color:white;pointer-events:none;transition:opacity .15s,transform .2s;z-index:2000;max-width:94%;width:max-content}#toast.show{opacity:1;transform:translate(-50%,0)}
@@ -733,6 +731,44 @@ footer{background:#edf6f4;color:var(--ink);border-top:1px solid var(--line);padd
 @media(max-width:800px){.hero h1{font-size:8.5em}.logo{font-size:20px}}
 @media(max-width:600px){.logo,.hero h1{font-weight:600;-webkit-text-stroke:0;letter-spacing:.024em}.logo{font-size:clamp(16px,4.65vw,20px)}.hero>div{top:7%}.hero h1{font-size:11.5em;margin:.12em 0 .15em}.hero .dates{font-size:5.5em}.hero .badge{font-size:3em}.editorFace{width:53px}.newfilter .pill{font-size:13px;min-height:35px}.sake{gap:8px}.sake>span+span{font-size:13px}.course .tilebody{padding:14px}.editorTip p{line-height:1.65}}
 @media(max-width:370px){.logo{font-size:16px}.editorFace{width:42px}.editorTip p{font-size:13px}.editorTip b{font-size:11px}.sake .pic{width:25%}.sake{gap:6px}.sake>span+span{font-size:12px}}
+.foodPicks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.foodPicks .sake{width:100%;font-size:clamp(14px,1.38vw,18px)}
+.guideLink{display:flex;align-items:center;gap:16px;width:100%;padding:10px 18px;background:#fff0c9;border:1px solid #f7d788;border-radius:14px;text-align:left;color:var(--navy)}
+.guideLink:hover{background:#ffe9ac}
+.guideLink>.ico{transform:rotate(-90deg);margin-left:auto}
+.guideLink+.features{margin-top:20px}
+.guidePics,.guideCopy{display:flex;align-items:center}
+.guidePics .pic{flex:none;width:62px;aspect-ratio:1;border-radius:50%;border:3px solid white}
+.guidePics .pic+.pic{margin-left:-15px}
+.guideCopy{flex-wrap:wrap;gap:2px 9px}
+.guideCopy b{font-size:21px;letter-spacing:.04em}
+.guideCopy strong{background:#bb361e;color:white;padding:3px 8px;border-radius:4px;font-size:13px;white-space:nowrap;transform:rotate(-3deg)}
+.guideCopy>span{width:100%;font-size:14px}
+.guideSection+.guideSection{margin-top:28px}
+#inside .guideSection h3{display:flex;gap:9px;align-items:center;font-size:18px;margin:4px 0 12px}
+.guideSection h3 span{font:bold italic 21px Georgia,serif;color:var(--red)}
+.guideSection .features{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 13px}
+.guideSection .feature b{line-break:strict;word-break:auto-phrase;text-wrap:balance}
+.editor>p:last-child{margin:4px 0 0}
+@media(min-width:931px){
+ main>.guideLink .guideCopy>span{width:auto;margin-left:12px;font-size:16px}
+}
+@media(max-width:930px){
+ .foodPicks{grid-template-columns:1fr;gap:10px}
+ .guideLink+.features{margin-top:15px}
+}
+@media(max-width:600px){
+ .guideLink{gap:10px;padding:9px 10px}
+ .guidePics .pic{width:51px;border-width:2px}
+ .guidePics .pic+.pic{margin-left:-14px}
+ .guideCopy{column-gap:6px}
+ .guideCopy b{font-size:17px}
+ .guideCopy strong{font-size:11px;padding:2px 6px}
+ .guideCopy>span{font-size:12px}
+ #inside .guideSection h3{font-size:16px}
+ .guideSection .feature b{padding-right:12px}
+}
+@media(max-width:380px){.guidePics .pic:last-child{display:none}}
 
 
 
@@ -1101,8 +1137,8 @@ function show(t,h,next=null){
  article=next;
  $('st').textContent=t;$('inside').innerHTML=h;
  const parent=articleTrail.at(-1);
- const back=parent?B('back',parent.type==='issue'?'特集に戻る':article?'前の記事に戻る':'記事に戻る','','next'):'';
- $('sheetNav').innerHTML=(article||parent)&&!$('inside').querySelector('.apply')?back+C('close','閉じる'):'';
+ const backLabel={guide:'グルメ特集一覧に戻る',issue:'特集に戻る',detail:article?'前の記事に戻る':'記事に戻る'};
+ $('sheetNav').innerHTML=parent&&!$('inside').querySelector('.apply')?B('back',backLabel[parent.type],'','next'):'';
  if(!modal.open)modal.showModal();
  restorePosition(refresh?position:{top:0,button:-1})
 }
@@ -1110,7 +1146,9 @@ function backSheet(){
  const parent=articleTrail.pop();
  if(!parent)return close();
  article=null;
- if(parent.type==='issue')issue(parent.id);else detail(parent.id);
+ if(parent.type==='guide')foodGuide();
+ else if(parent.type==='issue')issue(parent.id);
+ else detail(parent.id);
  restorePosition(parent)
 }
 function close(){article=null;articleTrail.length=0;if(modal.open)modal.close();save()}
@@ -1139,7 +1177,81 @@ const alertText='移動は徒歩・タクシーの概算です。年末の臨時
 
 
 
-const features=[
+// 画像、見出し札、記事名、本文、掲載店（地図も同じ順）、ふたり向けの注文メモ
+const gourmetSections=[
+ ['港の魚を味わう',[
+  ['g6','食べ比べ','一膳で味わうアジ三昧',
+   'たたきの弾力、フライのふっくらした身、干物の凝縮したうまみ。あじやの「あじづくし定食」なら、一度に三つの味を比べられる。フライに絞るなら魚河岸 にし与へ。踊りあじ専門店では、最後にだしを注ぐまご茶漬けも待っている。',
+   'pajiya pnishi odori','あじやでは干物を天ぷらに替えられる。片方だけ替えて、ふたりで四つの食べ方を試そう。'],
+  ['h2','寿司案内','手巻きで深海、握りで旬',
+   '海苔でくるりと巻いた深海魚は、どんな味がするだろう。一富士丸で気になるのは「深海五種手巻き」。一貫ずつ旬の魚と向き合うなら網元武田丸の「漁師の寿し」を。駅に戻ってからなら南口のイーラdeにも江戸前鮨の店がある。',
+   'ichifuji ptakeda uogashi','一富士丸で深海汁も頼んで、手巻きとお椀、どちらの魚が好みだったか答え合わせ。生しらすは入荷を聞いてから。'],
+  ['k3','浜焼き','網の上で貝が開くまで',
+   'ほたてや海老を網に並べるなら、かもめ丸の浜焼き盛り合わせ。しんちゃんの「とりあえず貝3種盛り」から深海魚へ進むのもいい。海の景色をゆっくり楽しむなら、魚市場食堂で窓際の席を聞いて、真アジのフライをほおばろう。',
+   'pkamome shinchan ichiba','かもめ丸では入店時に屋内の浜焼き席を相談。しんちゃんなら、焼き上がりを待つ間に黒マグロの頭肉の刺身を一皿。'],
+  ['h8','干物','白いごはんと、干物日和',
+   '皮の香ばしいところを、炊きたてのごはんにひとかけ。港食堂ではサバの醤油干し、あじやのひもの御膳では真アジや金目鯛も候補になる。丼派には、干物となめろうの両方がのった佐政の一杯がある。',
+   'pminato pajiya samasa','あじやで塩サバとサバの醤油干しを一膳ずつ。魚は同じでも、ごはんが先になくなるのはどっち？']
+ ]],
+ ['とっておきの昼ごはん',[
+  ['g0','海鮮丼','三色丼とまご茶漬け',
+   '千本一のぬまづ三色丼は、アジの銀、生しらすの白、生桜えびの淡いピンク。ひと口ずつ色を追うのが楽しい。五鉄なら鮮魚の「壱鉄」から、カニとイクラも加わる「参鉄」まで。北口のあやみ屋の全部のっけ丼は、28日の昼に狙いたい。',
+   'psenbon gotetsu aya','千本一では生ものの入荷を先に確認。五鉄では魚もごはんも少し残して、最後の数口をまご茶漬けに。'],
+  ['j6','揚げたて','かき揚げの塔を崩そう',
+   '魚河岸丸天みなと店の海鮮かき揚げ丼は、丼の上に円筒形のかき揚げがそびえる。箸で端から少しずつ崩して、衣の軽さを味わおう。白身魚の違いを楽しむなら、かねはちの地魚天丼。小鉢も刺身も欲しい日は御膳屋丸天を目指そう。',
+   'marutenminato pkane gozenya','みなと店で一人はかき揚げ丼、もう一人は刺身定食に。御膳屋丸天とは別の店なので、地図の店名まで確認を。'],
+  ['j5','うなぎ','白焼から始めるうなぎ旅',
+   '港の京丸定食では、熱い溶岩石の上に白焼、蒲焼、肝焼きがずらり。白焼で身の甘みを確かめてから、たれの焼けた香り、肝のほろ苦さへ。北口で手軽に楽しむ日は、プラサ ヴェルデの静岡屋台で大衆うな丼を。',
+   'pkyomaru nyatai nverde','北口なら食後は同じ建物の2階、Café Verdeへ。静岡紅茶のべにふうきと柚子シトラスティを選んで香り比べ。'],
+  ['j4','北口ランチ','肉汁とソースの昼休み',
+   'そよかぜのハンバーグは300g。ナイフを入れたところにごはんを寄せたくなる。ふたりで大きな一皿を囲むならVINSENTの牛ハラミ、香辛料の香りを楽しむならBiViでタンドリーチキン。港で魚を満喫した翌日、北口で迷いたい三択だ。',
+   'nsoyokaze vinsent ncurry','VINSENTの1ポンドは約450g。前菜はその日の深海魚を聞いて、カルパッチョをふたりで分けるくらいがよさそう。']
+ ]],
+ ['街歩きのおとも',[
+  ['j0','南口みやげ','焼いて、ゆでる沼津餃子',
+   '焼き目をつけたら、もうひと手間。中央亭の餃子はゆでて仕上げるから、皮がもっちり。27日は持ち帰りのみで、28日はお休み。駅から川へ向かうなら桃屋のカツサンド、商店街ならサボちゃんの塩オリーブたこやきも気になる。',
+   'schuo momo ssabo','中央亭は個数と受け取り時刻を先に電話で相談。売り切れなら桃屋で甘いたれとソースを一つずつ選んでみよう。'],
+  ['k5','パン巡り','サンドの中に海と山',
+   '港でパンを割ると、現れるのはメギスのフライや、きゅっと締まったしめ鯖。ラ トレッタとラティメリアで、揚げるか締めるか迷いたい。北口で肉の気分なら、バターで焼いたパンにローストポークを挟むTON-MESHIへ。',
+   'latorretta latimeria ntonmeshi','鯖サンドには沼津焙煎のコーヒー、キューバサンドにはレモネードを。TON-MESHIは27日の候補。出店予定を確認してから歩こう。'],
+  ['j3','駅前の麺','戸田塩か、濃厚タンメンか',
+   '27日の昼、南口のらーめん鑛で選びたいのは、戸田塩、御殿場醤油、伊豆味噌の三つの味。28日は北口の八萬で、たっぷりの野菜の下に隠れた手もみ麺を探そう。帰りの一杯を軽めにするなら、南口の駿河屋久兵衛でせいろそばを。',
+   'sara hachiman suruga','鑛は28日、八萬は27日がお休み。鑛で違う味を頼んだら、麺をすすり始める前にスープの香りを比べたい。'],
+  ['k1','港のおやつ','イカせんとたこ棒を片手に',
+   'えび伝の鉄板から出てくるのは、イカを丸ごと挟んだ姿焼きせん。ぺたんと平たい一枚を割ると、半生の食感が残る。弾力のあるたこを楽しむなら、磯揚げまる天のたこ棒を。最後にマルニ茶業の冷茶で口の中をさっぱりと。',
+   'pebiden maruten pmaruni','姿焼きせんは割る前に記念撮影。たこ棒とえびマヨ棒は、店頭で揚げたてのほうを聞いて選ぼう。']
+ ]],
+ ['沼津の夜、何で乾杯？',[
+  ['h3','静岡おでん','黒はんぺん、三つの食べ方',
+   'だしを吸わせるか、衣をまとわせるか、それとも焼くか。港食堂なら昼から静岡おでんと黒はんぺんフライを頼める。夜は南口の魚星で黒はんぺん焼きを。帰る前におでんが恋しくなったら駅ビルの天神屋をのぞいてみよう。',
+   'pminato suosei stenjin','港食堂の5本セットには黒はんぺんも入る。フライを一品足して、だし粉とからしの効いたおでんと食べ比べ。'],
+  ['g2','ビールと料理','飲む一杯、煮込む一皿',
+   'ONE DROPでは貝を蒸すにも豚肉を煮込むにもビールが活躍する。リパブリューではラムチョップに合わせる一杯を、ずらりと並ぶタップから。どちらも月曜休みなので、今回の狙い目は27日の日曜だ。',
+   'one beer momo baird','川辺で飲むなら桃屋でカツサンドを買って、食べ物を持ち込めるビールステーション沼津へ。手でくみ上げるリアルエールをお供に。'],
+  ['k8','桜えび','さくっ、ぷりっ。桜えび二番勝負',
+   '北口の海いちで同じ桜えびの二皿を並べたい。軽やかにほどけるかき揚げと、すり身がぷりっと弾む自家製さつま揚げ。南口なら魚星で活アジのたたきとかき揚げを。昼の港では、一富士丸の生しらすとの紅白コンビにも注目。',
+   'umi suosei ichifuji','海いちでは一皿ずつ頼んで半分こ。揚げたてのうちに、かき揚げの縁とさつま揚げの真ん中を食べ比べてみよう。桜えびも生しらすも入荷を聞いてみよう。'],
+  ['g3','夜喫茶','二軒目はパフェとモクテル',
+   'ひとりは甘いもの、もうひとりはグラスを傾けたい。そんな夜は仲見世の地下、ねこと白鳥へ。冬のパフェを囲んで旅の写真を選ぼう。静かに話すならステンドグラスのあるBar VICTORYで、お酒を使わないモクテルも選べる。',
+   'youga sneko victory','一軒目のゆうがでは地魚5種盛りを小サイズに。ねこと白鳥は年末の営業予定とパフェの有無を確かめてから。']
+ ]],
+ ['甘い寄り道とおみやげ',[
+  ['k7','深海スイーツ','青いプリンとメンダコ探し',
+   '水族館のあとは、スプーンで海に潜ってみよう。深海プリンの青い層はラムネのジュレ。下のプリンと一緒にすくうと、ひと口で二色の海になる。しーらかんすCafeには深海もなか、Candy fruitsには丸い「めんだこぱん」も。',
+   'pudding seacafe pcandy','プリンは青と抹茶の緑を一つずつ。しーらかんすCafeのメンダコのプリンアラモードは数量限定なので、出会えたら先に写真を一枚。'],
+  ['g7','喫茶時間','午後のケーキ、何時に行く？',
+   '港のロコマリーノコーヒーなら、ブレンドと自家製ティラミス。駅南口のスプーニーは14時からケーキセット、川辺のTHE BLUE WATERは14時半からカフェタイム。時計を見て、ガトーショコラか名物のアップルパイかを決めよう。',
+   'loco spoon blue','甘いものとパンを両方楽しみたい日は港へ。ロコマリーノでドリンクを頼むと、隣のラ トレッタのパンも店内で味わえる。'],
+  ['k6','内浦小旅行','鯛のお昼とみかんのおやつ',
+   '内浦のいけすやでは、今季はマダイが主役。寝かせた刺身と甘めのたれに漬けた身が並ぶ二種丼に心が動く。三津で揚げ物も欲しくなったら、やまやのアジフライへ。おやつは松月で西浦の寿太郎みかんを味わおう。',
+   'nikesuya nyamaya nshogetsu','いけすやでは先に整理券を。待ち時間が長ければ寄り道を絞ろう。松月ではみかんどら焼とパウンドを一つずつ選んで、和洋の食べ比べ。'],
+  ['j8','お茶みやげ','旅の続きは家のお茶会で',
+   '上土町のグランマで見つけたいのは、戸田の塩をきかせたバターミルク最中。川辺のriver viewでは、寿太郎のマドレーヌや静岡茶のフィナンシェが候補だ。ほさかの栗せんを手に入れたら、仕上げは駅ビルの水口園茶店へ。',
+   'grandma sriverview shosaka tea','買ったお菓子をお茶屋さんに伝えて、相性のよい茶葉を相談。渋みのある一杯と香りのやさしい一杯で、お菓子の甘さはどう変わる？']
+ ]]
+];
+
+const coverFeatures=[
  ['g0','港グルメ','港の一杯、何をのせる？','深海魚の丼、地魚の握り、干物。目移りしたら、水族館で気になった魚を店で聞いてみよう。','samasa ichifuji gotetsu ichiba shinchan'],
  ['fish','深海探訪','シーラカンスの世界へ','冷凍標本と剥製で見比べたいのは、ひれの形と鱗。見学のあとは深海にちなんだおやつ探しへ。','aqua hunt pudding seacafe shinkan'],
  ['g1','地酒とビール','沼津の夜は、二軒目まで','駅の南口なら、地酒と地魚のあとに醸造所へ歩いて行ける。最初の一杯と次の一杯を選んでみよう。','youga beer one baird got victory'],
@@ -1156,11 +1268,35 @@ const brews=[
  ['69 IPA','沼津・リパブリュー','グレープフルーツを思わせる香りと、キレのある苦み。ラムチョップや揚げたての魚に。','https://www.repubrew.com/beerarchives/69-ipa.html'],
  ['沼津ラガー','ベアードビール','麦芽のコクにすっきりした後味。駅から川の方へ歩き、ビールステーション沼津で本日の樽を聞こう。','https://bairdbeer.com/ja/products/numazu-lager-byob']
 ];
-function issue(k){const a=features[k];show(a[2],'<div class="featurepic">'+pic(a[0])+'<small>'+imageNote(a[0])+'</small></div><p>'+a[3]+'</p>'+(k===2?'<h3>今夜の飲み比べ手帖</h3><p>料理との組み合わせは編集部のおすすめ。入荷と銘柄は日替わりです。地酒はゆうがで今日の飲み比べを確認しましょう。</p>'+brews.map(b=>'<section class="brew"><b>'+b[0]+'</b><small>'+b[1]+'</small><p>'+b[2]+'</p>'+link(b[3],'銘柄の情報','link','text')+'</section>').join('')+link('https://r.gnavi.co.jp/k6xywceh0000/menu3/','ゆうがの飲み物を見る'):'')+h2('SPOTS','立ち寄り先')+a[4].split(' ').filter(known).map(id=>lineItem(id)).join('')+groupBtns(B('featuremap','この特集を地図で見る',k,'map')),{type:'issue',id:k})}
+const gourmetFeatures=gourmetSections.flatMap(([,stories])=>stories);
+const features=coverFeatures.concat(gourmetFeatures);
+function featureCard(story){
+ const [img,tag,title]=story;
+ return '<button class="feature" data-do="issue" data-id="'+features.indexOf(story)+'">'+pic(img)+'<span>'+esc(tag)+'</span><b>'+esc(title)+'</b></button>'
+}
+function guideButton(){
+ return '<button class="guideLink" data-do="foodGuide" aria-haspopup="dialog">'+
+  '<span class="guidePics">'+pic('g6')+pic('k7')+pic('k3')+'</span>'+
+  '<span class="guideCopy"><b>グルメ特集</b><strong>新着'+gourmetFeatures.length+'本</strong><span>港の魚から夜パフェまで</span></span>'+ic('next',22)+'</button>'
+}
+function foodGuide(){
+ const sections=gourmetSections.map(([heading,stories],i)=>
+  '<section class="guideSection"><h3><span>0'+(i+1)+'</span>'+esc(heading)+'</h3><div class="features">'+stories.map(featureCard).join('')+'</div></section>'
+ ).join('');
+ show('グルメ特集　全'+gourmetFeatures.length+'本',sections,{type:'guide'})
+}
+function issue(k){
+ const [img,,title,body,places,tip]=features[k];
+ const drinks=k===2?'<h3>今夜の飲み比べ手帖</h3><p>料理との組み合わせは編集部のおすすめ。入荷と銘柄は日替わりです。地酒はゆうがで今日の飲み比べを確認しましょう。</p>'+brews.map(b=>'<section class="brew"><b>'+b[0]+'</b><small>'+b[1]+'</small><p>'+b[2]+'</p>'+link(b[3],'銘柄の情報','link','text')+'</section>').join('')+link('https://r.gnavi.co.jp/k6xywceh0000/menu3/','ゆうがの飲み物を見る'):'';
+ const note=tip?'<div class="editor"><strong>ふたりで楽しむヒント</strong><p>'+esc(tip)+'</p></div>':'';
+ show(title,'<div class="featurepic">'+pic(img)+'<small>'+imageNote(img)+'</small></div><p>'+esc(body)+'</p>'+
+  drinks+note+h2('SPOTS','立ち寄り先')+places.split(' ').filter(known).map(lineItem).join('')+
+  groupBtns(B('featuremap','この特集を地図で見る',k,'map')),{type:'issue',id:k})
+}
 function lineItem(id){let p=P[id];return '<button class="line" data-do="detail" data-id="'+id+'">'+pic(imgKey(id))+'<span><small>'+p.area+' ・ '+p.cat+'</small><b>'+p.n+'</b>'+esc(p.menu[0])+'</span></button>'}
 function home(){return '<section class="hero im-cover"><div><span class="badge">2026 冬の特別号</span><h1>沼津<span>の</span>しおり</h1><div class="dates">12<span>/</span>27 <small>日</small> <i></i> 28 <small>月</small></div></div><button data-do="issue" data-id="0" class="sticker">'+pic('g0')+'<span>港のごちそう！</span></button></section>'+
  '<div class="quick"><button data-do="nav" data-id="plan">'+ic('plan',30)+'<div><small>MY TRIP　｜　12.27 – 28</small><strong>旅のしおりを開く</strong></div></button><button data-do="nav" data-id="ai">'+ic('ai',31)+'<div><small>行きたい場所を選んで</small><strong>AIでプランを作る</strong></div></button></div>'+
- h2('SPECIAL FEATURES','沼津、今号の特集',C('nav','全エリアの地図','map','map'))+'<div class="features">'+features.map(([img,t,n],i)=>'<button class="feature" data-do="issue" data-id="'+i+'">'+pic(img)+'<span>'+t+'</span><b>'+n+'</b></button>').join('')+'</div>'+
+ h2('SPECIAL FEATURES','沼津、今号の特集',C('nav','全エリアの地図','map','map'))+guideButton()+'<div class="features">'+coverFeatures.map(featureCard).join('')+'</div>'+
  h2('EDITOR’S CHOICE','編集部のモデルコース',C('nav','全14コース','courses','route'))+'<div class="grid three">'+[0,2,0].map((j,k)=>courseTile(k,j)).join('')+'</div>'+
  h2('FAVORITES','まずはここから')+tiles(['aqua','byuo','youga','manyo'].map(id=>P[id]))}
 function headList(v){
@@ -1168,7 +1304,7 @@ function headList(v){
  const F=v==='fav';
  return h2(v==='sight'?'SIGHTSEEING':F?'FAVORITES':'FOOD & DRINK',v==='sight'?'沼津の観光地':F?'お気に入り':'沼津のグルメ',C('mapfilter','地図で見る','','map'))+
  (F?'<p>ハートを押すと、この端末に保存されます。</p>'+ (favCourses.size?'<div class="grid three">'+[...favCourses].map(id=>courseTile(...id.split('-').map(Number))).join('')+'</div>':''):
- (v==='food'?'<button class="sake" data-do="issue" data-id="2">'+pic('g1')+'<span>特別企画　静岡の地酒と<wbr>クラフトビール</span></button><div class="newfilter">'+pill("newonly","全"+eats.length+"店","all",!newOnly)+pill("newonly","新着"+eats.filter(p=>p.fresh).length+"店","new",newOnly)+'</div>':'')+
+ (v==='food'?'<div class="foodPicks">'+guideButton()+'<button class="sake" data-do="issue" data-id="2">'+pic('g1')+'<span>特別企画　静岡の地酒と<wbr>クラフトビール</span></button></div><div class="newfilter">'+pill("newonly","全"+eats.length+"店","all",!newOnly)+pill("newonly","新着"+eats.filter(p=>p.fresh).length+"店","new",newOnly)+'</div>':'')+
  '<div class="search">'+ic('search')+'<input type="search" id="query" aria-label="誌面を検索" placeholder="地名・施設名・名物で検索" value="'+esc(term)+'"></div>'+
  strip(['',...new Set(a.map(p=>p.area))].map(v=>pill('area',v||'全エリア',v,v===region)).join(''))+
  strip(['',...new Set(a.map(p=>p.cat))].map(v=>pill('filter',v||'全ジャンル',v,v===filter)).join('')))+
@@ -1496,6 +1632,7 @@ document.addEventListener('click',async e=>{
  case 'back':return backSheet();
  case 'credits':return credits();
  case 'issue':return issue(num);
+ case 'foodGuide':return foodGuide();
  case 'featuremap':return toMap(features[num][4].split(' ').filter(known),features[num][2]);
  case 'detail':return detail(id);
  case 'zoom':return show(P[id].n,'<div class="zoom">'+pic(imgKey(id))+'</div><p>'+imageNote(imgKey(id))+'</p>');
